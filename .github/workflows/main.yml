@@ -1,0 +1,23 @@
+name: Build C++ Engine
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install SDL2
+        run: sudo apt-get update && sudo apt-get install -y libsdl2-dev g++
+
+      - name: Check & Build
+        run: |
+          if [ -f game.cpp ]; then
+            g++ game.cpp -lSDL2 -lm -O2 -o game_bin
+          else
+            echo "game.cpp not found yet, skipping compile"
+          fi
